@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfly Gallery</title>
+<style>
+  body {
+    margin: 0;
+    background: #111;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.2rem;
+    margin: 16px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+  .card {
+    background: #222;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+  img {
+    width: 100%;
+    border-radius: 6px;
+  }
+  .name {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    word-break: break-word;
+  }
+</style>
+</head>
+<body>
+  <h1>Lanternfly Field Uploads</h1>
+  <div class="grid">
+    {% for item in gallery %}
+      <div class="card">
+        <img src="{{ item.url }}" alt="{{ item.name }}">
+        <div class="name">{{ item.name }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
+
